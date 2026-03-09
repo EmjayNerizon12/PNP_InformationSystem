@@ -36,8 +36,16 @@
                         Dashboard
                     </x-sidebar-link>
 
+                    <x-sidebar-link :href="route('personnels.index')" :active="request()->routeIs('personnels.*')">
+                        Personnels
+                    </x-sidebar-link>
+
                     <x-sidebar-link :href="route('profile.edit')" :active="request()->routeIs('profile.*')">
                         Profile
+                    </x-sidebar-link>
+
+                    <x-sidebar-link :href="route('dropdowns.index', ['type' => 'ranks'])" :active="request()->routeIs('dropdowns.*')">
+                        Dropdowns
                     </x-sidebar-link>
                 </div>
 
@@ -47,12 +55,11 @@
                         <p class="text-xs text-gray-500">{{ Auth::user()->email }}</p>
                     </div>
 
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-left text-sm font-medium text-gray-700 transition hover:bg-gray-50 hover:text-gray-900">
-                            Log Out
-                        </button>
-                    </form>
+                    <button type="button"
+                        class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-left text-sm font-medium text-gray-700 transition hover:bg-gray-50 hover:text-gray-900"
+                        x-on:click="$dispatch('open-modal', 'confirm-logout')">
+                        Log Out
+                    </button>
                 </div>
             </aside>
 
@@ -92,8 +99,16 @@
                             Dashboard
                         </x-sidebar-link>
 
+                        <x-sidebar-link :href="route('personnels.index')" :active="request()->routeIs('personnels.*')" @click="sidebarOpen = false">
+                            Personnels
+                        </x-sidebar-link>
+
                         <x-sidebar-link :href="route('profile.edit')" :active="request()->routeIs('profile.*')" @click="sidebarOpen = false">
                             Profile
+                        </x-sidebar-link>
+
+                        <x-sidebar-link :href="route('dropdowns.index', ['type' => 'ranks'])" :active="request()->routeIs('dropdowns.*')" @click="sidebarOpen = false">
+                            Dropdowns
                         </x-sidebar-link>
                     </div>
 
@@ -103,12 +118,11 @@
                             <p class="text-xs text-gray-500">{{ Auth::user()->email }}</p>
                         </div>
 
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit" class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-left text-sm font-medium text-gray-700 transition hover:bg-gray-50 hover:text-gray-900">
-                                Log Out
-                            </button>
-                        </form>
+                        <button type="button"
+                            class="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-left text-sm font-medium text-gray-700 transition hover:bg-gray-50 hover:text-gray-900"
+                            x-on:click="sidebarOpen = false; $dispatch('open-modal', 'confirm-logout')">
+                            Log Out
+                        </button>
                     </div>
                 </aside>
 
@@ -125,5 +139,30 @@
                 </main>
             </div>
         </div>
+
+        <x-modal name="confirm-logout" focusable maxWidth="md">
+            <div class="p-6">
+                <h2 class="text-lg font-semibold text-gray-900">
+                    Confirm Logout
+                </h2>
+
+                <p class="mt-2 text-sm text-gray-600">
+                    Are you sure you want to log out of your account?
+                </p>
+
+                <div class="mt-6 flex justify-end gap-3">
+                    <x-secondary-button type="button" x-on:click="$dispatch('close-modal', 'confirm-logout')">
+                        Cancel
+                    </x-secondary-button>
+
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <x-danger-button>
+                            Log Out
+                        </x-danger-button>
+                    </form>
+                </div>
+            </div>
+        </x-modal>
     </body>
 </html>
